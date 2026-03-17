@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Surabaya Ramadan 1447 H | Jadwal Sholat Resmi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        :root {
+            --green-primary: #0b5e3c;
+            --green-secondary: #1e8a5a;
+            --gold: #ffd966;
+            --gold-dark: #f1c40f;
+            --cream: #fff3b8;
+            --dark-green: #0a4a30;
+            --glass-bg: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--green-primary), var(--green-secondary));
+            min-height: 100vh;
+            padding: clamp(12px, 3vw, 24px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 1400px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: clamp(24px, 5vw, 48px);
+            padding: clamp(20px, 4vw, 36px);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 30px 60px rgba(0, 20, 0, 0.5);
+        }
+
+        .sby-header {
+            background: linear-gradient(rgba(0, 60, 30, 0.85), rgba(0, 40, 20, 0.95)), url('https://files.catbox.moe/xq37bz.jpg');
+            background-size: cover;
+            background-position: center 40%;
+            border-radius: 32px;
+            padding: clamp(24px, 6vw, 48px) 20px;
+            text-align: center;
+            border: 3px solid var(--gold);
+            margin-bottom: clamp(20px, 4vw, 28px);
+        }
+
+        .sby-header h1 {
+            font-size: clamp(2rem, 7vw, 4rem);
+            color: var(--cream);
+            text-shadow: 3px 3px 0 var(--dark-green);
+            margin-bottom: 8px;
+        }
+
+        .sby-header h2 {
+            font-size: clamp(1.6rem, 5vw, 2.8rem);
+            color: white;
+            text-shadow: 2px 2px 0 var(--dark-green);
+            margin-bottom: 16px;
+        }
+
+        .sby-badge {
+            background: var(--gold-dark);
+            color: var(--dark-green);
+            padding: clamp(8px, 2vw, 12px) clamp(20px, 5vw, 40px);
+            border-radius: 60px;
+            display: inline-block;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-weight: bold;
+            border: 2px solid white;
+            box-shadow: 0 6px 0 #b38f00;
+        }
+
+        /* RUN TEXT - SMOOTH TANPA BLINK */
+        .runtext-wrap {
+            background: #1f6e4e;
+            border-radius: 60px;
+            padding: 18px 25px;
+            margin: 20px 0 28px;
+            border: 3px solid var(--gold);
+            overflow: hidden;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            width: 100%;
+            position: relative;
+        }
+
+        .runtext {
+            white-space: nowrap;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--cream);
+            text-shadow: 2px 2px 0 #1b4d33;
+            display: inline-block;
+            /* Animasi SMOOTH 60 detik sekali putaran */
+            animation: slideSmooth 60s linear infinite;
+            will-change: transform;
+            /* Teks panjang agar tidak putus */
+            padding-left: 0;
+        }
+
+        @keyframes slideSmooth {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Untuk mobile */
+        @media (max-width: 600px) {
+            .runtext {
+                font-size: 1.2rem;
+                animation: slideSmooth 40s linear infinite;
+            }
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: clamp(12px, 2.5vw, 20px);
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 32px;
+            padding: clamp(16px, 3vw, 24px);
+            margin: 24px 0;
+            border-left: 10px solid var(--gold-dark);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.15);
+        }
+
+        .info-item {
+            background: linear-gradient(145deg, #ffffff, #f5fff5);
+            border-radius: 24px;
+            padding: clamp(14px, 2.5vw, 20px) 10px;
+            text-align: center;
+            box-shadow: 0 6px 0 #2d7a5b;
+        }
+
+        .info-item .label {
+            color: #1a6e49;
+            font-weight: 700;
+            font-size: clamp(0.9rem, 2vw, 1.2rem);
+            margin-bottom: 6px;
+        }
+
+        .info-item .value {
+            font-size: clamp(1.4rem, 4vw, 2.2rem);
+            font-weight: 900;
+            color: #05472e;
+            line-height: 1.2;
+        }
+
+        .timer-section {
+            background: linear-gradient(145deg, #f9d56e, #f8c150);
+            border-radius: 36px;
+            padding: clamp(20px, 5vw, 32px);
+            margin-bottom: 28px;
+            border: 4px solid #fff1b8;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.2);
+        }
+
+        .imsak-buka-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: clamp(12px, 3vw, 24px);
+            margin-bottom: 24px;
+        }
+
+        .imsak-buka-row div {
+            background: white;
+            padding: clamp(8px, 2vw, 12px) clamp(20px, 5vw, 40px);
+            border-radius: 50px;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-weight: bold;
+            box-shadow: 0 6px 0 #b38f2e;
+            border: 2px solid white;
+        }
+
+        .timer-row {
+            display: flex;
+            justify-content: center;
+            gap: clamp(16px, 4vw, 32px);
+            flex-wrap: wrap;
+        }
+
+        .timer-box {
+            background: white;
+            padding: clamp(12px, 3vw, 20px) clamp(16px, 4vw, 30px);
+            border-radius: 40px;
+            min-width: clamp(90px, 20vw, 150px);
+            text-align: center;
+            box-shadow: 0 10px 0 #aa8439;
+            border: 2px solid white;
+        }
+
+        .timer-number {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 900;
+            color: #155a3b;
+            line-height: 1;
+        }
+
+        .timer-label {
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            color: #1a5f3e;
+            font-weight: 700;
+        }
+
+        .puasa-status-text {
+            margin-top: 20px;
+            font-size: clamp(1.4rem, 4vw, 2rem);
+            font-weight: bold;
+            color: #1b4d33;
+            text-align: center;
+        }
+
+        .sholat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: clamp(12px, 2.5vw, 20px);
+            margin: 28px 0;
+        }
+
+        .sholat-card {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 28px;
+            padding: clamp(14px, 3vw, 20px) 8px;
+            text-align: center;
+            box-shadow: 0 10px 0 #2a704a;
+            border: 2px solid #ffdb8b;
+            transition: all 0.3s;
+        }
+
+        .sholat-card.imsak-card {
+            background: linear-gradient(145deg, #ffe8c7, #ffdbb5);
+            border-color: #f1a10f;
+        }
+
+        .sholat-card.active-sholat {
+            border-color: var(--gold-dark);
+            background: linear-gradient(145deg, #fff9cf, #fff3b0);
+            transform: scale(1.03);
+            box-shadow: 0 13px 0 #b39234;
+        }
+
+        .sholat-card .name {
+            font-size: clamp(1.4rem, 4vw, 2rem);
+            font-weight: 800;
+            color: #1f6e4c;
+            margin-bottom: 6px;
+        }
+
+        .sholat-card .time-display {
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            font-weight: 900;
+            color: #033b22;
+            margin: 8px 0;
+        }
+
+        .sholat-card .remaining-time {
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            color: #c95f0c;
+            font-weight: 700;
+            background: rgba(255,255,255,0.7);
+            padding: 4px 12px;
+            border-radius: 30px;
+            display: inline-block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 24px;
+            color: rgba(255,255,255,0.9);
+            font-size: clamp(0.9rem, 2vw, 1.2rem);
+            padding: 12px;
+            border-top: 1px solid rgba(255,215,0,0.3);
+        }
+
+        .audio-player {
+            display: none;
+        }
+
+        @media (min-width: 1200px) {
+            .sholat-grid {
+                grid-template-columns: repeat(6, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header Surabaya -->
+        <div class="sby-header">
+            <h1>🌙 Ramadan 1447 H</h1>
+            <h2>Kota Surabaya</h2>
+            <div class="sby-badge">🇮🇩 Jawa Timur - Kota Pahlawan</div>
+        </div>
+
+        <!-- RUNNING TEXT - SMOOTH TANPA BLINK -->
+        <div class="runtext-wrap">
+            <div class="runtext" id="runtextMarquee">
+                ✨ Selamat menunaikan ibadah puasa Ramadan 1447 H untuk seluruh warga Surabaya dan sekitarnya ✨ ||| 
+                ✨ Bulan penuh berkah, perbanyak doa dan amal ibadah ✨ ||| 
+                ✨ Surabaya kota pahlawan, semangat beribadah ✨ ||| 
+                ✨ Jangan lupa perbanyak sedekah dan tadarus Al-Qur'an ✨ ||| 
+                ✨ Semoga puasa kita diterima dan diberikan keberkahan ✨
+            </div>
+        </div>
+
+        <!-- Info Panel -->
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="label">📅 Hijriah</div>
+                <div class="value" id="hijriahDisplay">--</div>
+            </div>
+            <div class="info-item">
+                <div class="label">⏰ Waktu</div>
+                <div class="value" id="jamDisplay">--:--:--</div>
+            </div>
+            <div class="info-item">
+                <div class="label">📍 Wilayah</div>
+                <div class="value" id="wilayahDisplay">Surabaya</div>
+            </div>
+            <div class="info-item">
+                <div class="label">🌅 Imsak/Buka</div>
+                <div class="value" id="imsakBukaDisplay">--:--/--:--</div>
+            </div>
+        </div>
+
+        <!-- Timer Puasa -->
+        <div class="timer-section">
+            <div class="imsak-buka-row">
+                <div>🌅 Imsak: <span id="imsakTime">--:--</span></div>
+                <div>🍽️ Buka: <span id="bukaTime">--:--</span></div>
+                <div>⭐ Maghrib: <span id="maghribTime">--:--</span></div>
+            </div>
+            <div class="timer-row">
+                <div class="timer-box">
+                    <div class="timer-number" id="puasaJam">00</div>
+                    <div class="timer-label">Jam</div>
+                </div>
+                <div class="timer-box">
+                    <div class="timer-number" id="puasaMenit">00</div>
+                    <div class="timer-label">Menit</div>
+                </div>
+                <div class="timer-box">
+                    <div class="timer-number" id="puasaDetik">00</div>
+                    <div class="timer-label">Detik</div>
+                </div>
+            </div>
+            <div class="puasa-status-text" id="puasaStatus">⏳ Menghitung...</div>
+        </div>
+
+        <!-- Sholat Grid -->
+        <div class="sholat-grid" id="sholatGrid"></div>
+
+        <!-- Footer -->
+        <div class="footer">
+            ⭐ Sumber Data: Jadwal Sholat Kementerian Agama RI - Kota Surabaya ⭐
+        </div>
+    </div>
+
+    <!-- Audio Player dengan MP3 only -->
+    <div class="audio-player">
+        <audio id="adzanSubuh" preload="auto">
+            <source src="adzan/adzan-subuh.mp3" type="audio/mpeg">
+            <source src="https://files.catbox.moe/un4swi.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="adzanUmum" preload="auto">
+            <source src="adzan/adzan-umum.mp3" type="audio/mpeg">
+            <source src="https://files.catbox.moe/0h51lq.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <script>
+        (function() {
+            // ===================== DATA SURABAYA =====================
+            const SURABAYA = {
+                kota: 'Surabaya',
+                id: 336,
+                lat: -7.2575,
+                lon: 112.7521
+            };
+
+            // ===================== STATE =====================
+            let jadwalSholat = [];
+            let adzanSubuh = document.getElementById('adzanSubuh');
+            let adzanUmum = document.getElementById('adzanUmum');
+            let adzanTerakhirDimainkan = '';
+            let notifikasiDiizinkan = false;
+            
+            // Untuk runtext smooth - simpan teks dasar
+            let runtextBase = '';
+            let runtextSholatMode = false;
+            let lastSholatName = '';
+
+            // ===================== ELEMEN DOM =====================
+            const hijriahDisplay = document.getElementById('hijriahDisplay');
+            const jamDisplay = document.getElementById('jamDisplay');
+            const wilayahDisplay = document.getElementById('wilayahDisplay');
+            const imsakBukaDisplay = document.getElementById('imsakBukaDisplay');
+            const imsakTime = document.getElementById('imsakTime');
+            const bukaTime = document.getElementById('bukaTime');
+            const maghribTime = document.getElementById('maghribTime');
+            const puasaJam = document.getElementById('puasaJam');
+            const puasaMenit = document.getElementById('puasaMenit');
+            const puasaDetik = document.getElementById('puasaDetik');
+            const puasaStatus = document.getElementById('puasaStatus');
+            const sholatGrid = document.getElementById('sholatGrid');
+            const runtextMarquee = document.getElementById('runtextMarquee');
+
+            // ===================== NOTIFIKASI =====================
+            if (Notification.permission === 'default') {
+                Notification.requestPermission().then(p => notifikasiDiizinkan = p === 'granted');
+            } else {
+                notifikasiDiizinkan = Notification.permission === 'granted';
+            }
+
+            // ===================== PRELOAD AUDIO =====================
+            function preloadAudio() {
+                if (adzanSubuh) {
+                    adzanSubuh.load();
+                    adzanSubuh.volume = 0.01;
+                    adzanSubuh.play().then(() => {
+                        adzanSubuh.pause();
+                        adzanSubuh.currentTime = 0;
+                        adzanSubuh.volume = 1.0;
+                    }).catch(() => {});
+                }
+                if (adzanUmum) {
+                    adzanUmum.load();
+                    adzanUmum.volume = 0.01;
+                    adzanUmum.play().then(() => {
+                        adzanUmum.pause();
+                        adzanUmum.currentTime = 0;
+                        adzanUmum.volume = 1.0;
+                    }).catch(() => {});
+                }
+            }
+
+            // ===================== KOLEKSI KATA-KATA RUNTEXT =====================
+            const runtextMessages = [
+                "✨ Selamat menunaikan ibadah puasa Ramadan 1447 H untuk warga Surabaya dan sekitarnya",
+                "🌙 Bulan penuh berkah, perbanyak doa dan amal ibadah",
+                "🕋 Surabaya kota pahlawan, semangat beribadah di bulan suci",
+                "⭐ Jangan lupa perbanyak sedekah dan tadarus Al-Qur'an",
+                "🙏 Mohon maaf lahir dan batin, selamat menjalankan ibadah puasa",
+                "🌟 Semoga puasa kita diterima dan diberikan keberkahan",
+                "📿 Perbanyak istighfar dan doa di waktu mustajab",
+                "🌅 Imsak sebentar lagi, persiapkan sahur dengan baik",
+                "🍽️ Menjelang berbuka, perbanyak doa karena mudah-mudahan diijabah",
+                "⏰ Jangan tinggalkan sholat tepat waktu, karena sholat adalah tiang agama",
+                "🕌 Masjid-masjid di Surabaya siap menyambut jamaah tarawih",
+                "✨ Semoga Allah SWT menerima semua amal ibadah kita",
+                "🌙 Ramadan adalah bulan pengampunan, perbanyak istighfar",
+                "🤲 Doakan saudara-saudara kita yang sedang dalam kesulitan",
+                "📖 Bacalah Al-Qur'an meski hanya satu ayat setiap hari"
+            ];
+
+            const namaHari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+            const namaBulan = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+            // ===================== API JADWAL SHOLAT =====================
+            async function ambilJadwalSurabaya() {
+                const tanggal = new Date();
+                const tahun = tanggal.getFullYear();
+                const bulan = String(tanggal.getMonth() + 1).padStart(2, '0');
+                const hari = String(tanggal.getDate()).padStart(2, '0');
+                
+                try {
+                    const url = `https://api.myquran.com/v2/sholat/jadwal/1453/${tahun}-${bulan}-${hari}`;
+                    const response = await fetch(url);
+                    const data = await response.json();
+                    
+                    if (data.status && data.data && data.data.jadwal) {
+                        return {
+                            imsak: data.data.jadwal.imsak,
+                            subuh: data.data.jadwal.subuh,
+                            dzuhur: data.data.jadwal.dzuhur,
+                            ashar: data.data.jadwal.ashar,
+                            maghrib: data.data.jadwal.maghrib,
+                            isya: data.data.jadwal.isya,
+                            hijriah: data.data.jadwal.hijriah
+                        };
+                    }
+                } catch (e) {
+                    console.log('Gagal ambil jadwal, gunakan fallback');
+                }
+                
+                return {
+                    imsak: '04:09',
+                    subuh: '04:19',
+                    dzuhur: '11:41',
+                    ashar: '14:50',
+                    maghrib: '17:45',
+                    isya: '18:54',
+                    hijriah: '17 Ramadan 1447 H'
+                };
+            }
+
+            // ===================== PROSES JADWAL =====================
+            function prosesJadwal(data) {
+                if (!data) return [];
+                
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                
+                const buatDate = (waktuStr) => {
+                    const [jam, menit] = waktuStr.split(':').map(Number);
+                    const d = new Date(today);
+                    d.setHours(jam, menit, 0, 0);
+                    return d;
+                };
+                
+                const subuhDate = buatDate(data.subuh);
+                const imsakDate = new Date(subuhDate.getTime() - 10 * 60000);
+                
+                return [
+                    { nama: 'Imsak', waktu: imsakDate, arab: 'إمساك' },
+                    { nama: 'Subuh', waktu: buatDate(data.subuh), arab: 'صبح' },
+                    { nama: 'Dzuhur', waktu: buatDate(data.dzuhur), arab: 'ظهر' },
+                    { nama: 'Ashar', waktu: buatDate(data.ashar), arab: 'عصر' },
+                    { nama: 'Maghrib', waktu: buatDate(data.maghrib), arab: 'مغرب' },
+                    { nama: 'Isya', waktu: buatDate(data.isya), arab: 'عشاء' }
+                ];
+            }
+
+            // ===================== UPDATE JADWAL =====================
+            async function updateJadwal() {
+                const data = await ambilJadwalSurabaya();
+                if (data) {
+                    jadwalSholat = prosesJadwal(data);
+                    jadwalSholat.sort((a, b) => a.waktu - b.waktu);
+                    hijriahDisplay.innerText = data.hijriah + ' H';
+                    renderJadwal();
+                    
+                    const imsak = jadwalSholat.find(s => s.nama === 'Imsak')?.waktu;
+                    const maghrib = jadwalSholat.find(s => s.nama === 'Maghrib')?.waktu;
+                    
+                    if (imsak && maghrib) {
+                        const imsakStr = imsak.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false });
+                        const maghribStr = maghrib.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false });
+                        
+                        imsakTime.innerText = imsakStr;
+                        bukaTime.innerText = maghribStr;
+                        maghribTime.innerText = maghribStr;
+                        imsakBukaDisplay.innerText = imsakStr + ' / ' + maghribStr;
+                    }
+                }
+            }
+
+            // ===================== RENDER JADWAL =====================
+            function renderJadwal() {
+                sholatGrid.innerHTML = '';
+                jadwalSholat.forEach(s => {
+                    const waktuStr = s.waktu.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false });
+                    const card = document.createElement('div');
+                    card.className = `sholat-card ${s.nama === 'Imsak' ? 'imsak-card' : ''}`;
+                    card.id = `card-${s.nama.toLowerCase()}`;
+                    card.innerHTML = `
+                        <div class="name">${s.nama} <span style="font-size:0.8rem;">${s.arab}</span></div>
+                        <div class="time-display">${waktuStr}</div>
+                        <div class="remaining-time" id="rem-${s.nama.toLowerCase()}">-</div>
+                    `;
+                    sholatGrid.appendChild(card);
+                });
+            }
+
+            // ===================== FORMAT TANGGAL =====================
+            function getFormattedDate() {
+                const now = new Date();
+                return `${namaHari[now.getDay()]}, ${now.getDate()} ${namaBulan[now.getMonth()]} ${now.getFullYear()}`;
+            }
+
+            // ===================== UPDATE RUNTEXT SMOOTH =====================
+            function updateRuntextSmooth(now) {
+                if (!runtextMarquee) return;
+                
+                // Cek apakah ada sholat yang sedang aktif
+                let sholatSedangAktif = null;
+                let sholatJam = '';
+                
+                for (let s of jadwalSholat) {
+                    if (s.nama !== 'Imsak') {
+                        const waktuMulai = s.waktu;
+                        const waktuSelesai = new Date(waktuMulai.getTime() + 5 * 60000);
+                        if (now >= waktuMulai && now <= waktuSelesai) {
+                            sholatSedangAktif = s.nama;
+                            sholatJam = s.waktu.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false });
+                            break;
+                        }
+                    }
+                }
+                
+                const tanggalLengkap = getFormattedDate();
+                
+                // Buat teks baru
+                let newText = '';
+                
+                if (sholatSedangAktif) {
+                    // Mode sholat - tampilkan pesan sholat
+                    newText = `🕌 Waktu sholat daerah Surabaya telah di mulai - ${sholatSedangAktif} pukul ${sholatJam} WIB 🕌 ||| `.repeat(5);
+                } else {
+                    // Mode default - pesan acak + informasi
+                    const randomIndex = Math.floor(Math.random() * runtextMessages.length);
+                    const pesanAcak = runtextMessages[randomIndex];
+                    newText = `${pesanAcak} | 📅 ${tanggalLengkap} | 🕋 Surabaya | ⏰ ${jamDisplay.innerText} | 🌅 Imsak: ${imsakTime.innerText} | 🌙 Buka: ${bukaTime.innerText} | ⏳ Sisa puasa: ${puasaJam.innerText}:${puasaMenit.innerText}:${puasaDetik.innerText} ||| `.repeat(3);
+                }
+                
+                // Update teks tanpa mengganggu animasi
+                if (runtextMarquee.innerText !== newText) {
+                    runtextMarquee.innerText = newText;
+                }
+            }
+
+            // ===================== UPDATE JAM DAN TIMER =====================
+            function updateJam() {
+                const now = new Date();
+                jamDisplay.innerText = now.toLocaleTimeString('id-ID', { hour12: false });
+                
+                if (jadwalSholat.length === 0) return;
+                
+                const imsak = jadwalSholat.find(s => s.nama === 'Imsak')?.waktu;
+                const maghrib = jadwalSholat.find(s => s.nama === 'Maghrib')?.waktu;
+                
+                if (imsak && maghrib) {
+                    if (now >= imsak && now < maghrib) {
+                        const sisa = maghrib - now;
+                        puasaJam.innerText = Math.floor(sisa / 3600000).toString().padStart(2, '0');
+                        puasaMenit.innerText = Math.floor((sisa % 3600000) / 60000).toString().padStart(2, '0');
+                        puasaDetik.innerText = Math.floor((sisa % 60000) / 1000).toString().padStart(2, '0');
+                        puasaStatus.innerText = '🌙 Sedang Berpuasa';
+                    } else if (now < imsak) {
+                        const sisa = imsak - now;
+                        puasaJam.innerText = Math.floor(sisa / 3600000).toString().padStart(2, '0');
+                        puasaMenit.innerText = Math.floor((sisa % 3600000) / 60000).toString().padStart(2, '0');
+                        puasaDetik.innerText = '00';
+                        puasaStatus.innerText = '⏰ Menjelang Imsak';
+                    } else {
+                        puasaJam.innerText = '00';
+                        puasaMenit.innerText = '00';
+                        puasaDetik.innerText = '00';
+                        puasaStatus.innerText = '🍽️ Waktu Berbuka';
+                    }
+                }
+                
+                const currentTimeStr = now.toTimeString().slice(0, 5);
+                
+                jadwalSholat.forEach(s => {
+                    const remEl = document.getElementById(`rem-${s.nama.toLowerCase()}`);
+                    if (remEl) {
+                        if (s.waktu > now) {
+                            const diff = s.waktu - now;
+                            remEl.innerText = `${Math.floor(diff / 3600000)}j ${Math.floor((diff % 3600000) / 60000)}m`;
+                        } else {
+                            remEl.innerText = '✓';
+                        }
+                    }
+                    
+                    if (s.nama !== 'Imsak') {
+                        const waktuSholatStr = s.waktu.toTimeString().slice(0, 5);
+                        if (waktuSholatStr === currentTimeStr && adzanTerakhirDimainkan !== s.nama) {
+                            const sholatJam = s.waktu.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false });
+                            const audio = s.nama === 'Subuh' ? adzanSubuh : adzanUmum;
+                            
+                            if (audio) {
+                                audio.currentTime = 0;
+                                audio.play().catch(() => {
+                                    if (confirm(`Waktu ${s.nama} telah tiba. Izinkan memutar adzan?`)) {
+                                        audio.play();
+                                    }
+                                });
+                            }
+                            
+                            if (notifikasiDiizinkan) {
+                                new Notification(`Waktu Sholat ${s.nama} - Surabaya`, {
+                                    body: `Waktu sholat ${s.nama} pukul ${sholatJam} WIB telah tiba.`,
+                                    icon: 'https://files.catbox.moe/xq37bz.jpg'
+                                });
+                            }
+                            
+                            document.querySelectorAll('.sholat-card').forEach(c => c.classList.remove('active-sholat'));
+                            const activeCard = document.getElementById(`card-${s.nama.toLowerCase()}`);
+                            if (activeCard) activeCard.classList.add('active-sholat');
+                            adzanTerakhirDimainkan = s.nama;
+                        }
+                    }
+                });
+                
+                // Update runtext smooth (tanpa mengganggu animasi)
+                updateRuntextSmooth(now);
+            }
+
+            // ===================== INIT =====================
+            async function init() {
+                wilayahDisplay.innerText = 'Surabaya';
+                await updateJadwal();
+                
+                // Pastikan runtext punya teks panjang
+                if (runtextMarquee) {
+                    runtextMarquee.innerText = runtextMarquee.innerText + ' ||| ' + runtextMarquee.innerText;
+                }
+                
+                setTimeout(preloadAudio, 1000);
+                setInterval(updateJam, 1000);
+                setInterval(updateJadwal, 3600000);
+            }
+
+            init();
+        })();
+    </script>
+</body>
+</html>
